@@ -1,0 +1,254 @@
+/* ===== High-Contrast Theme - Aplicado em todo o site =====
+   Substitua este bloco no início do RNG.css para melhorar legibilidade.
+*/
+@import url('https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Bangers&family=Inter:wght@300;400;600;800&display=swap');
+
+:root{
+  /* Fundo e cards */
+  --bg:#02111b;            /* fundo muito escuro */
+  --panel:#07182a;         /* painéis / cards contrastantes */
+  --card-border:#0b2b47;   /* borda dos cards */
+  --glass: rgba(255,255,255,0.03);
+
+  /* Texto */
+  --text:#000000;
+  --muted:#cfe6ff;         /* texto secundário mais claro */
+  --muted-2:#9fc3ea;
+
+  /* Acentos fortes */
+  --accent-yellow:#ffd700; /* amarelo vibrante */
+  --accent-red:#ff4757;    /* vermelho vibrante */
+  --accent-blue:#00a7ff;   /* azul vibrante */
+  --accent-green:#22c55e;  /* verde vibrante */
+
+  /* UI */
+  --card-radius:12px;
+  --max-width:1200px;
+  --gap:18px;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color-scheme: dark;
+}
+
+/* Reset básico e fundo */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  padding:20px;
+  background: #ffffff; /* fundo branco */
+  color: #111111; /* texto escuro para contraste */
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  font-family: var(--ui-font, "Inter", system-ui);
+}
+
+/* Layout */
+.app-header{
+  width:100%;
+  max-width:var(--max-width);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px;
+}
+.brand h1{ margin:0; font-size:20px; color:var(--accent-yellow); text-shadow:0 2px 8px rgba(0,0,0,0.6) }
+.brand small{ display:block; color:var(--muted-2); font-size:12px }
+
+/* Global card style */
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:var(--card-radius);
+  padding:14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+  border:1px solid var(--card-border);
+  color:var(--text);
+}
+
+/* Header controls */
+.header-actions input[type="search"]{
+  width:320px;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02);
+  color:var(--text);
+  outline:none;
+}
+.header-actions input:focus{ box-shadow:0 6px 24px rgba(0,167,255,0.12); border-color: rgba(0,167,255,0.4); }
+
+/* Layout grid */
+.layout{
+  width:100%;
+  max-width:var(--max-width);
+  display:grid;
+  grid-template-columns:320px 1fr 320px;
+  gap:var(--gap);
+  align-items:start;
+}
+
+/* Buttons - alto contraste e contorno nítido */
+:root{ --ui-font: "Luckiest Guy", "Bangers", "Inter", system-ui; }
+.btn{
+  font-family: var(--ui-font);
+  font-weight:800;
+  letter-spacing:0.6px;
+  text-transform:uppercase;
+  padding:10px 14px;
+  border-radius:12px;
+  border:2px solid rgba(255,255,255,0.06);
+  cursor:pointer;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  transition:transform .12s ease, box-shadow .12s ease, filter .12s ease;
+  color:var(--text);
+  background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  -webkit-text-stroke: 0.8px rgba(0,0,0,0.6);
+}
+.btn:focus{ outline:3px solid rgba(0,167,255,0.18); outline-offset:2px; }
+.btn:hover{ transform: translateY(-3px); filter:brightness(1.05); }
+
+/* Button variants with strong contrast */
+.btn.primary{ background: linear-gradient(90deg,var(--accent-blue),#0088d1); border-color: rgba(0,135,210,0.8); color:#fff; }
+.btn.success{ background: linear-gradient(90deg,var(--accent-green),#16a34a); border-color: rgba(24,128,75,0.85); color:#021205; }
+.btn.warn{ background: linear-gradient(90deg,var(--accent-red),#ff7a63); border-color: rgba(255,71,87,0.9); color:#fff; }
+.btn.danger{ background: linear-gradient(90deg,#ff3b3b,#ff6b6b); border-color: rgba(255,59,59,0.9); color:#fff; }
+
+/* Poké visual */
+.poke-visual{ position:relative; width:100%; height:220px; display:flex; align-items:center; justify-content:center; background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.04)); border-radius:10px; border:1px solid rgba(255,255,255,0.03) }
+.poke-visual img{ max-width:220px; max-height:220px; transition:transform .45s ease }
+
+/* Pokeball */
+.pokeball{position:absolute; right:12px; bottom:12px; width:64px; height:64px; display:flex;align-items:center;justify-content:center;cursor:default; transition:transform .4s ease, opacity .2s ease}
+.pokeball.hide{ opacity:0; transform:scale(.6); pointer-events:none }
+.pokeball.spin{ animation:spin .6s linear infinite }
+@keyframes spin{ from{transform:rotate(0)} to{transform:rotate(360deg)} }
+
+/* Progress / stats */
+.stat-row{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px }
+.progress-track{ width:100%; height:12px; background:rgba(255,255,255,0.03); border-radius:999px; overflow:hidden; border:1px solid rgba(255,255,255,0.04) }
+.progress-bar{ height:100%; width:0%; background:linear-gradient(90deg,var(--accent-yellow),var(--accent-blue)); transition:width .5s ease; box-shadow: 0 3px 12px rgba(0,0,0,0.6) }
+
+/* Pokedex grid - clear contrast with borders */
+.pokedex-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(120px,1fr));
+  gap:12px;
+  padding:12px;
+  min-height:320px;
+}
+.dex-cell{
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+  padding:12px;
+  border-radius:10px;
+  text-align:center;
+  cursor:pointer;
+  border:2px solid rgba(255,255,255,0.03);
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.dex-cell.empty{ opacity:0.6; filter:grayscale(.05) }
+.dex-cell img{ max-width:80px; max-height:80px; transition:transform .25s ease }
+.dex-cell:hover{ transform:translateY(-8px); box-shadow:0 24px 48px rgba(0,0,0,0.7); border-color: rgba(0,167,255,0.25) }
+
+/* Badges / Types - ensure contrast and readable text */
+.badge{
+  display:inline-block;
+  padding:6px 8px;
+  border-radius:999px;
+  margin-right:6px;
+  font-size:12px;
+  font-weight:800;
+  color:var(--text);
+  border:1px solid rgba(0,0,0,0.25);
+  box-shadow:0 6px 16px rgba(0,0,0,0.6);
+}
+
+/* High-contrast type colors (stronger than before) */
+.badge.type-normal   { background:linear-gradient(90deg,#f3edd7,#e6dfb8); color:#111; border-color:rgba(0,0,0,0.5) }
+.badge.type-fire     { background:linear-gradient(90deg,#ff7a3d,#ff3b1f); color:#fff; box-shadow:0 8px 20px rgba(255,59,31,0.22) }
+.badge.type-water    { background:linear-gradient(90deg,#4fb3ff,#0077d9); color:#fff; box-shadow:0 8px 20px rgba(0,119,217,0.18) }
+.badge.type-grass    { background:linear-gradient(90deg,#8fe58a,#2fa83a); color:#06220a; box-shadow:0 8px 20px rgba(47,168,58,0.12) }
+.badge.type-electric { background:linear-gradient(90deg,#fff081,#ffd500); color:#111; box-shadow:0 8px 20px rgba(255,213,0,0.18) }
+.badge.type-ice      { background:linear-gradient(90deg,#cff8ff,#6fe8ef); color:#022; box-shadow:0 8px 20px rgba(50,200,200,0.12) }
+.badge.type-fighting { background:linear-gradient(90deg,#ff8f78,#d93e30); color:#fff; box-shadow:0 8px 20px rgba(217,62,48,0.18) }
+.badge.type-poison   { background:linear-gradient(90deg,#d7a9ff,#9b69e6); color:#130033; box-shadow:0 8px 20px rgba(155,105,224,0.12) }
+.badge.type-ground   { background:linear-gradient(90deg,#e9c78a,#c99f5a); color:#231a0a; box-shadow:0 8px 20px rgba(201,160,90,0.12) }
+.badge.type-flying   { background:linear-gradient(90deg,#efe9ff,#cdbeff); color:#24133a; box-shadow:0 8px 20px rgba(150,130,255,0.12) }
+.badge.type-psychic  { background:linear-gradient(90deg,#ff9fc9,#ff5b9a); color:#220018; box-shadow:0 8px 20px rgba(255,91,154,0.14) }
+.badge.type-bug      { background:linear-gradient(90deg,#e3f87a,#7ec12a); color:#0e2609; box-shadow:0 8px 20px rgba(126,193,42,0.12) }
+.badge.type-rock     { background:linear-gradient(90deg,#e6d29e,#bfa86a); color:#1d1508; box-shadow:0 8px 20px rgba(191,168,106,0.12) }
+.badge.type-ghost    { background:linear-gradient(90deg,#d6c6ff,#9b6ff7); color:#0f0530; box-shadow:0 8px 20px rgba(155,111,247,0.12) }
+.badge.type-dragon   { background:linear-gradient(90deg,#caa8ff,#6e4cff); color:#fff; box-shadow:0 8px 20px rgba(110,76,255,0.16) }
+.badge.type-dark     { background:linear-gradient(90deg,#7f7066,#4d4036); color:#fff; box-shadow:0 8px 20px rgba(0,0,0,0.5) }
+.badge.type-steel    { background:linear-gradient(90deg,#dbe4ef,#9fb0c8); color:#04122a; box-shadow:0 8px 20px rgba(120,136,160,0.12) }
+.badge.type-fairy    { background:linear-gradient(90deg,#ffd6f0,#ff9fe0); color:#2a0030; box-shadow:0 8px 20px rgba(255,159,224,0.14) }
+
+/* Modal - alto contraste e foco */
+.modal{ position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background: linear-gradient(180deg, rgba(0,0,0,0.65), rgba(0,0,0,0.85)); opacity:0; pointer-events:none; transition:opacity .18s ease; }
+.modal[aria-hidden="false"]{ opacity:1; pointer-events:auto; }
+.modal-content{ background:var(--panel); border-radius:14px; padding:18px; max-width:900px; width:92%; box-shadow:0 30px 80px rgba(0,0,0,0.8); border:2px solid var(--card-border) }
+.modal-close{ position:absolute; right:18px; top:18px; background:transparent; border:0; color:var(--muted); font-size:22px }
+
+/* Toast - nítido */
+.toast{ position:fixed; right:18px; bottom:18px; background:linear-gradient(90deg,#031828,#05293f); padding:12px 16px; border-radius:10px; color:var(--text); box-shadow:0 12px 40px rgba(0,0,0,0.7); opacity:0; transform:translateY(8px); transition:opacity .28s ease,transform .28s ease; border:1px solid rgba(0,167,255,0.12); }
+.toast.show{ opacity:1; transform:translateY(0); }
+
+/* Team builder styles (high contrast) */
+.team-card .team-slot{ min-width:120px; min-height:120px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:8px; border:1px solid rgba(255,255,255,0.04); background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.03)); }
+.team-slot img{ width:88px; height:88px; object-fit:contain; border-radius:6px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:6px; box-shadow:0 10px 30px rgba(0,0,0,0.6) }
+.team-slot .btn.small{ padding:6px 8px; font-size:12px; border-radius:8px; border:1px solid rgba(0,0,0,0.4) }
+
+/* accessibility: focus outlines for interactive elements */
+button:focus, .dex-cell:focus, .badge:focus{ outline:3px solid rgba(0,167,255,0.18); outline-offset:2px; }
+
+/* small text */
+.small{ color:var(--muted); font-size:13px }
+
+/* responsive */
+@media (max-width:1000px){
+  .layout{ grid-template-columns: 1fr; }
+  .header-actions input[type="search"]{ width:160px; }
+  .battle-area{ flex-direction:column; }
+}
+
+/* ensure very high contrast for icons/labels used elsewhere */
+.app-footer small{ color:var(--muted); }
+
+/* ===== Cores para tags de TYPE e NUMBER na Pokédex =====
+   Aplica cor / contraste nas labels exibidas dentro de .dex-cell
+   Use nas células: <div class="dex-cell"><div class="poke-number">#001</div>...<span class="type-tag type-fire">Fire</span></div>
+*/
+.dex-cell .poke-number{
+  display:inline-block;
+  padding:4px 8px;
+  border-radius:10px;
+  font-weight:800;
+  font-size:13px;
+  color:var(--panel);
+  background:linear-gradient(90deg,var(--accent-yellow),#ffd24d);
+  border:1px solid rgba(0,0,0,0.45);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+}
+
+/* ===== Estilos para descrição do Pokémon no modal e dentro da célula ===== */
+.poke-desc{
+  font-size:15px;
+  line-height:1.5;
+  color:var(--text, #111);
+  margin-top:8px;
+  margin-bottom:6px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.02));
+  padding:10px;
+  border-radius:8px;
+  border:1px solid rgba(0,0,0,0.06);
+}
+
+/* opcional: mostrar trecho curto já dentro da célula (no hover) */
+.dex-cell .short-desc{
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin-top:6px;
+  height:34px;
+  overflow:hidden;
+}
+
